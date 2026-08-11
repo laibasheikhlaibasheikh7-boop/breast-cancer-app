@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Breast Cancer Prediction</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Breast Cancer Prediction</h1>
+
+<form action="/predict" method="post">
+
+{% for feature in features %}
+
+<input
+type="number"
+step="any"
+name="{{feature}}"
+placeholder="{{feature}}"
+required>
+
+{% endfor %}
+
+<button type="submit">
+
+Predict
+
+</button>
+
+</form>
+
+{% if prediction %}
+
+<h2>
+
+Prediction : {{prediction}}
+
+</h2>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
